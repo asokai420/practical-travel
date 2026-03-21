@@ -1,5 +1,6 @@
 import CitySearch from '@/components/CitySearch'
 import BrowseTree from '@/components/BrowseTree'
+import WorldMap from '@/components/WorldMap'
 
 export default function HomePage() {
   return (
@@ -16,9 +17,20 @@ export default function HomePage() {
       </header>
 
       <main className="max-w-4xl mx-auto px-4 py-12">
+        {/* Search */}
         <div className="mb-12">
           <CitySearch />
         </div>
+
+        {/* Map */}
+        <div className="mb-12">
+          <h2 className="text-sm font-medium text-gray-500 uppercase tracking-wider mb-4">
+            Map
+          </h2>
+          <WorldMap />
+        </div>
+
+        {/* Browse tree */}
         <div>
           <h2 className="text-sm font-medium text-gray-500 uppercase tracking-wider mb-4">
             Browse

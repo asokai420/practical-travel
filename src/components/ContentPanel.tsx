@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-import { Flag, RefreshCw } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { RefreshCw } from 'lucide-react'
 import type { Location, Topic, CityContent } from '@/lib/types'
 
 interface Props {
@@ -14,6 +14,11 @@ interface Props {
 export default function ContentPanel({ city, topics, activeTopicSlug, contentMap }: Props) {
   const [generating, setGenerating] = useState(false)
   const [localContent, setLocalContent] = useState<string | null>(null)
+
+  // Clear local content when topic changes
+  useEffect(() => {
+    setLocalContent(null)
+  }, [activeTopicSlug])
 
   const topic = topics.find(t => t.slug === activeTopicSlug)
   const content = topic ? Object.values(contentMap).find(c => c.topic_id === topic.id) : null
